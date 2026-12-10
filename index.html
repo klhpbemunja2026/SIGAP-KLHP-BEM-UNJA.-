@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGAP KLHP • Sampaikan, Awasi, Tuntaskan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8f6;
+      --surface: #ffffff;
+      --surface-2: #f0f5f1;
+      --ink: #0f2017;
+      --muted: #52675b;
+      --line: #dfe8e2;
+      --line-strong: #c8d7cd;
+      --forest: #0f3d26;
+      --forest-mid: #165b38;
+      --emerald: #1f7a4c;
+      --accent: #d99b26;
+      --accent-soft: #fdf6e7;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --shadow-sm: 0 2px 10px rgba(15, 32, 23, 0.04);
+      --shadow-md: 0 12px 32px rgba(15, 32, 23, 0.07);
+      --shadow-lg: 0 24px 60px rgba(15, 32, 23, 0.14);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(31, 122, 76, 0.07), transparent 45%),
+        radial-gradient(circle at 10% 35%, rgba(217, 155, 38, 0.06), transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--emerald);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(15, 61, 38, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 3px;
+      display: block;
+    }
+
+    .brand-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+      background: linear-gradient(145deg, #28965d, #144d30);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-logo-wrap.is-fallback img {
+      display: none;
+    }
+
+    .brand-logo-wrap.is-fallback .brand-fallback {
+      display: grid;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .brand-tag {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 1.25;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .nav-admin-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-admin-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .nav-link.pill-cta {
+      background: #fff;
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    .nav-link.pill-cta:hover {
+      background: var(--accent-soft);
+      color: var(--forest);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 90% 15%, rgba(217, 155, 38, 0.22), transparent 38%),
+        radial-gradient(circle at 12% 85%, rgba(56, 178, 114, 0.24), transparent 45%),
+        linear-gradient(155deg, #0b2d1c 0%, #12462c 55%, #185c3a 100%);
+      color: #fff;
+      padding: 56px 0 88px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 40px 0 76px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f5be4f;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.3rem, 4.6vw, 3.5rem);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: #f7cb6b;
+    }
+
+    .hero p {
+      margin: 0 0 24px;
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--forest);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-light:hover {
+      transform: translateY(-1px);
+      background: #f8fbf9;
+    }
+
+    .btn-outline-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      transition: background 0.18s ease;
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-panel-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .mini-stage {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.86rem;
+    }
+
+    .mini-stage:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .mini-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(247, 203, 107, 0.2);
+      color: #f7cb6b;
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Main Content */
+    main {
+      margin-top: -46px;
+      position: relative;
+      z-index: 2;
+      padding-bottom: 64px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--emerald);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+    }
+
+    .step-card h3 {
+      margin: 0 0 3px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 20px 16px;
+        border-radius: var(--radius-lg);
+      }
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .card-head p {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label,
+    legend {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+
+    .req {
+      color: var(--danger);
+    }
+
+    fieldset {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 0;
+      background: #fbfdfb;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #fff;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.16s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--emerald);
+      color: var(--ink);
+    }
+
+    .pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pill:has(input:checked) {
+      background: var(--surface-2);
+      border-color: var(--emerald);
+      color: var(--forest);
+      box-shadow: 0 0 0 1px var(--emerald);
+    }
+
+    .pill-urgent:has(input[value="Tinggi"]:checked) {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+      box-shadow: 0 0 0 1px var(--danger);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      font: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    input[type="text"]:hover,
+    input[type="password"]:hover,
+    textarea:hover {
+      border-color: #9cb3a5;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    textarea:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(31, 122, 76, 0.13);
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 108px;
+    }
+
+    .upload-box {
+      border: 1.5px dashed var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: #fbfdfb;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .upload-box:hover {
+      border-color: var(--emerald);
+      background: var(--surface-2);
+    }
+
+    .upload-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .preview-img {
+      margin-top: 12px;
+      max-width: 260px;
+      max-height: 190px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      display: none;
+      object-fit: cover;
+    }
+
+    .hp {
+      display: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--forest-mid), var(--emerald));
+      color: #fff;
+      border: 0;
+      border-radius: var(--radius-md);
+      padding: 12px 22px;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(22, 91, 56, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(22, 91, 56, 0.28);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-soft {
+      background: var(--surface-2);
+      color: var(--forest);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-soft:hover {
+      background: #e1eee5;
+      border-color: var(--emerald);
+    }
+
+    .status-box {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .status-box.ok {
+      display: block;
+      background: var(--surface-2);
+      color: var(--forest);
+      border: 1px solid #b8d8c4;
+    }
+
+    .status-box.err {
+      display: block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecdca;
+    }
+
+    .track-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .track-bar input {
+      flex: 1;
+      min-width: 230px;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .detail-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .detail-item {
+      background: #fbfdfb;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .detail-item span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .tl {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .tl li {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: #fbfdfb;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .tl li.done {
+      background: var(--surface-2);
+      border-color: #b5d6c1;
+      color: var(--forest);
+    }
+
+    .tl li.now {
+      background: #fff;
+      border: 2px solid var(--emerald);
+      color: var(--forest);
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(31, 122, 76, 0.1);
+    }
+
+    /* Admin Login Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 32, 23, 0.54);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal h2 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .modal p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    footer {
+      background: var(--forest);
+      color: rgba(255, 255, 255, 0.82);
+      padding: 24px 0;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #fff;
+      padding: 2px;
+      object-fit: contain;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <div class="brand-logo-wrap" id="headerLogoWrap">
+          <img src="prd.jpeg" alt="Logo SIGAP KLHP" onerror="this.parentElement.classList.add('is-fallback')" />
+          <span class="brand-fallback">SG</span>
+        </div>
+        <div>
+          <div class="brand-name">SIGAP KLHP</div>
+          <div class="brand-tag">BEM KBM Universitas Jambi</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a class="nav-link" href="#status">Cek Status</a>
+        <button type="button" class="nav-admin-btn" id="openAdminModalBtn">Login Admin</button>
+        <a class="nav-link pill-cta" href="#lapor">Buat Laporan</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>Kementerian Lingkungan Hidup dan Pembangunan</span>
+        </div>
+        <h1>Sampaikan, Awasi, <em>Tuntaskan</em> Fasilitas Kampus.</h1>
+        <p>Kanal terpadu civitas akademika untuk melaporkan kerusakan sarana, kebersihan lingkungan, dan penerangan kampus serta memantau proses tindak lanjutnya secara terbuka.</p>
+        <div class="hero-actions">
+          <a class="btn-light" href="#lapor">Mulai Lapor Sekarang</a>
+          <a class="btn-outline-light" href="#status">Lacak Nomor Laporan</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel" aria-label="Tahapan layanan">
+        <div class="hero-panel-label">Alur Penanganan</div>
+        <div class="mini-stage">
+          <span class="mini-num">01</span>
+          <span>Laporan masuk &amp; mendapat kode unik</span>
+        </div>
+        <div class="mini-stage">
+          <span class="mini-num">02</span>
+          <span>Verifikasi dan pemetaan oleh tim KLHP</span>
+        </div>
+        <div class="mini-stage">
+          <span class="mini-num">03</span>
+          <span>Koordinasi tindak lanjut hingga tuntas</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="steps" aria-label="Ringkasan langkah">
+      <div class="step-card">
+        <div class="step-badge">1</div>
+        <div>
+          <h3>Isi Detail Temuan</h3>
+          <p>Tentukan jenis, kategori, lokasi, urgensi, dan foto pendukung.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-badge">2</div>
+        <div>
+          <h3>Simpan Kode Laporan</h3>
+          <p>Catat kode <code>SIG-...</code> yang terbit otomatis setelah dikirim.</p>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-badge">3</div>
+        <div>
+          <h3>Pantau Progres</h3>
+          <p>Cek tahapan status dan catatan admin kapan saja.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="lapor">
+      <div class="card-head">
+        <div>
+          <h2>Formulir Pelaporan</h2>
+          <p>Lengkapi informasi di bawah ini agar laporan dapat segera diverifikasi.</p>
+        </div>
+      </div>
+
+      <form id="reportForm">
+        <div class="grid-2">
+          <fieldset class="full">
+            <legend>Jenis Laporan</legend>
+            <div class="pills">
+              <label class="pill">
+                <input type="radio" name="jenis" value="Fasilitas Kampus" checked />
+                <span>Fasilitas Kampus</span>
+              </label>
+              <label class="pill">
+                <input type="radio" name="jenis" value="Lingkungan & Kebersihan" />
+                <span>Lingkungan &amp; Kebersihan</span>
+              </label>
+              <label class="pill">
+                <input type="radio" name="jenis" value="Keamanan & Penerangan" />
+                <span>Keamanan &amp; Penerangan</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="kategori">Kategori <span class="req">*</span></label>
+            <input type="text" id="kategori" name="kategori" placeholder="Contoh: Lampu mati, Sampah menumpuk, Toilet rusak" required />
+          </div>
+
+          <div>
+            <label for="lokasi">Lokasi Kampus <span class="req">*</span></label>
+            <input type="text" id="lokasi" name="lokasi" placeholder="Contoh: Gedung Rektorat Lt. 2 / Pondok Meja" required />
+          </div>
+
+          <fieldset class="full">
+            <legend>Tingkat Urgensi</legend>
+            <div class="pills">
+              <label class="pill">
+                <input type="radio" name="urgensi" value="Rendah" />
+                <span>Rendah</span>
+              </label>
+              <label class="pill">
+                <input type="radio" name="urgensi" value="Sedang" checked />
+                <span>Sedang</span>
+              </label>
+              <label class="pill pill-urgent">
+                <input type="radio" name="urgensi" value="Tinggi" />
+                <span>Tinggi</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="full">
+            <label for="deskripsi">Deskripsi Kondisi <span class="req">*</span></label>
+            <textarea id="deskripsi" name="deskripsi" rows="4" placeholder="Jelaskan kondisi yang ditemukan secara singkat, jelas, dan faktual..." required></textarea>
+          </div>
+
+          <div>
+            <label for="nama">Nama Pelapor (Opsional)</label>
+            <input type="text" id="nama" name="nama" placeholder="Boleh dikosongkan / Anonim" />
+          </div>
+
+          <div>
+            <label for="kontak">Kontak / WA / NIM (Opsional)</label>
+            <input type="text" id="kontak" name="kontak" placeholder="Contoh: 0812xxxx atau F1D1xxxx" />
+          </div>
+
+          <div class="full">
+            <label for="foto">Foto Bukti (Opsional)</label>
+            <div class="upload-box">
+              <input type="file" id="foto" accept="image/*" />
+              <div class="upload-hint">Format gambar (JPG, PNG, WEBP), ukuran maksimal sekitar 2,5 MB.</div>
+              <img id="fotoPreview" class="preview-img" alt="Pratinjau foto bukti" />
+            </div>
+          </div>
+
+          <div class="hp">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="full">
+            <button type="submit" class="btn-primary" id="submitBtn">Kirim Laporan</button>
+            <div id="formMsg" class="status-box" role="status"></div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" id="status">
+      <div class="card-head">
+        <div>
+          <h2>Cek Status Laporan</h2>
+          <p>Masukkan nomor laporan untuk melihat posisi proses dan catatan tindak lanjut.</p>
+        </div>
+      </div>
+
+      <form id="trackForm" class="track-bar">
+        <input type="text" id="trackId" placeholder="Contoh: SIG-20261211-K3MJ" required />
+        <button type="submit" class="btn-primary" id="trackBtn">Cek Status</button>
+      </form>
+
+      <div id="trackMsg" class="status-box" role="status"></div>
+      <div id="trackDetail"></div>
+
+      <ul class="tl" id="statusTimeline" style="display:none;">
+        <li data-step="0">0. Laporan Diterima</li>
+        <li data-step="1">1. Diverifikasi Tim KLHP</li>
+        <li data-step="2">2. Sedang Ditindaklanjuti</li>
+        <li data-step="3">3. Selesai / Tuntas</li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="adminLoginModal" aria-hidden="true">
+    <div class="modal">
+      <h2>Login Admin</h2>
+      <p>Masukkan kunci akses admin untuk masuk ke halaman <code>admin.html</code>.</p>
+      <form id="quickAdminForm">
+        <div style="margin-bottom:12px;">
+          <label for="quickAdminKey">Kunci Admin</label>
+          <input type="password" id="quickAdminKey" placeholder="Masukkan kunci admin" required />
+        </div>
+        <div id="quickAdminMsg" class="status-box" role="status" style="margin-top:0; margin-bottom:12px;"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-soft" id="cancelAdminModalBtn">Batal</button>
+          <button type="submit" class="btn-primary" id="submitAdminLoginBtn">Masuk Admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="prd.jpeg" alt="" class="footer-logo" onerror="this.style.display='none'" />
+        <div><strong>SIGAP KLHP</strong> • Kementerian Lingkungan Hidup dan Pembangunan BEM KBM Universitas Jambi</div>
+      </div>
+      <div>Sampaikan • Awasi • Tuntaskan</div>
+    </div>
+  </footer>
+
+  <script>
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbzQ2lQGO4NubTLvaUFlArw46SLZ6JfnxgyAVfDSlb2sFVDYgxBlB8XYogMU3CeXS4w/exec";
+    const ADMIN_STORAGE_KEY = "sigap_klhp_admin_key";
+
+    const reportForm = document.getElementById("reportForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const formMsg = document.getElementById("formMsg");
+    const fotoInput = document.getElementById("foto");
+    const fotoPreview = document.getElementById("fotoPreview");
+
+    const trackForm = document.getElementById("trackForm");
+    const trackIdInput = document.getElementById("trackId");
+    const trackBtn = document.getElementById("trackBtn");
+    const trackMsg = document.getElementById("trackMsg");
+    const trackDetail = document.getElementById("trackDetail");
+    const statusTimeline = document.getElementById("statusTimeline");
+
+    const openAdminModalBtn = document.getElementById("openAdminModalBtn");
+    const adminLoginModal = document.getElementById("adminLoginModal");
+    const cancelAdminModalBtn = document.getElementById("cancelAdminModalBtn");
+    const quickAdminForm = document.getElementById("quickAdminForm");
+    const quickAdminKeyInput = document.getElementById("quickAdminKey");
+    const quickAdminMsg = document.getElementById("quickAdminMsg");
+    const submitAdminLoginBtn = document.getElementById("submitAdminLoginBtn");
+
+    let fotoBase64 = "";
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setBox(el, type, html) {
+      el.className = "status-box " + type;
+      el.innerHTML = html;
+    }
+
+    function openAdminModal() {
+      quickAdminMsg.className = "status-box";
+      quickAdminMsg.innerHTML = "";
+      adminLoginModal.classList.add("open");
+      adminLoginModal.setAttribute("aria-hidden", "false");
+      setTimeout(() => quickAdminKeyInput.focus(), 50);
+    }
+
+    function closeAdminModal() {
+      adminLoginModal.classList.remove("open");
+      adminLoginModal.setAttribute("aria-hidden", "true");
+    }
+
+    openAdminModalBtn.addEventListener("click", openAdminModal);
+    cancelAdminModalBtn.addEventListener("click", closeAdminModal);
+
+    adminLoginModal.addEventListener("click", (e) => {
+      if (e.target === adminLoginModal) closeAdminModal();
+    });
+
+    quickAdminForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const key = quickAdminKeyInput.value.trim();
+      if (!key) return;
+
+      submitAdminLoginBtn.disabled = true;
+      setBox(quickAdminMsg, "ok", "Memverifikasi kunci admin...");
+
+      try {
+        const url = `${ENDPOINT}?action=list&key=${encodeURIComponent(key)}`;
+        const res = await fetch(url);
+        const json = await res.json();
+
+        if (!json.ok) {
+          setBox(quickAdminMsg, "err", escapeHtml(json.message || "Kunci admin tidak valid."));
+          submitAdminLoginBtn.disabled = false;
+          return;
+        }
+
+        sessionStorage.setItem(ADMIN_STORAGE_KEY, key);
+        setBox(quickAdminMsg, "ok", "Login berhasil. Mengalihkan ke panel admin...");
+        window.location.href = "admin.html";
+      } catch (err) {
+        setBox(quickAdminMsg, "err", "Gagal memverifikasi kunci: " + escapeHtml(err.message));
+        submitAdminLoginBtn.disabled = false;
+      }
+    });
+
+    function generateReportId() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let rand = "";
+      for (let i = 0; i < 4; i++) {
+        rand += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `SIG-${y}${m}${d}-${rand}`;
+    }
+
+    fotoInput.addEventListener("change", () => {
+      const file = fotoInput.files && fotoInput.files[0];
+      fotoBase64 = "";
+      fotoPreview.style.display = "none";
+      fotoPreview.src = "";
+      if (!file) return;
+
+      if (file.size > 2.5 * 1024 * 1024) {
+        setBox(formMsg, "err", "Ukuran foto terlalu besar. Pilih gambar maksimal sekitar 2,5 MB.");
+        fotoInput.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        fotoBase64 = String(reader.result || "");
+        fotoPreview.src = fotoBase64;
+        fotoPreview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    reportForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (document.getElementById("website").value) return;
+
+      const jenis = (reportForm.querySelector('input[name="jenis"]:checked') || {}).value || "";
+      const urgensi = (reportForm.querySelector('input[name="urgensi"]:checked') || {}).value || "";
+      const kategori = document.getElementById("kategori").value.trim();
+      const lokasi = document.getElementById("lokasi").value.trim();
+      const deskripsi = document.getElementById("deskripsi").value.trim();
+      const nama = document.getElementById("nama").value.trim();
+      const kontak = document.getElementById("kontak").value.trim();
+      const id = generateReportId();
+
+      submitBtn.disabled = true;
+      setBox(formMsg, "ok", "Mengirim laporan ke server...");
+
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            id, jenis, kategori, lokasi, deskripsi, urgensi, nama, kontak,
+            foto: fotoBase64
+          })
+        });
+
+        const json = await res.json();
+        if (!json.ok) {
+          setBox(formMsg, "err", escapeHtml(json.message || "Gagal menyimpan laporan."));
+          submitBtn.disabled = false;
+          return;
+        }
+
+        const finalId = json.id || id;
+        setBox(
+          formMsg,
+          "ok",
+          `Laporan berhasil dikirim. Nomor laporan Anda: <strong>${escapeHtml(finalId)}</strong> — simpan kode ini untuk mengecek status.`
+        );
+        trackIdInput.value = finalId;
+        reportForm.reset();
+        fotoBase64 = "";
+        fotoPreview.style.display = "none";
+      } catch (err) {
+        setBox(formMsg, "err", "Gagal mengirim laporan: " + escapeHtml(err.message));
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    function renderTimeline(currentStatus) {
+      const st = Number(currentStatus) || 0;
+      statusTimeline.style.display = "grid";
+      const items = statusTimeline.querySelectorAll("li");
+      items.forEach((li) => {
+        const step = Number(li.getAttribute("data-step"));
+        li.className = "";
+        if (step < st) li.classList.add("done");
+        else if (step === st) li.classList.add("now");
+      });
+    }
+
+    trackForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const kode = trackIdInput.value.trim().toUpperCase();
+      if (!kode) return;
+
+      trackBtn.disabled = true;
+      trackDetail.innerHTML = "";
+      statusTimeline.style.display = "none";
+      setBox(trackMsg, "ok", "Mencari data laporan...");
+
+      try {
+        const url = `${ENDPOINT}?id=${encodeURIComponent(kode)}`;
+        const res = await fetch(url);
+        const json = await res.json();
+
+        if (!json.found) {
+          setBox(trackMsg, "err", escapeHtml(json.error || "Nomor laporan tidak ditemukan."));
+          trackBtn.disabled = false;
+          return;
+        }
+
+        setBox(trackMsg, "ok", `Laporan <strong>${escapeHtml(json.id)}</strong> ditemukan.`);
+        renderTimeline(json.status);
+        trackDetail.innerHTML = `
+          <div class="detail-grid">
+            <div class="detail-item"><span>Kategori &amp; Jenis</span>${escapeHtml(json.kategori || "-")} • ${escapeHtml(json.jenis || "-")}</div>
+            <div class="detail-item"><span>Lokasi</span>${escapeHtml(json.lokasi || "-")}</div>
+            <div class="detail-item"><span>Urgensi</span>${escapeHtml(json.urgensi || "-")}</div>
+            <div class="detail-item"><span>Catatan Admin</span>${escapeHtml(json.catatan || "Belum ada catatan tambahan.")}</div>
+          </div>
+          <div class="detail-item" style="margin-top:10px;">
+            <span>Deskripsi</span>${escapeHtml(json.deskripsi || "-")}
+          </div>
+        `;
+      } catch (err) {
+        setBox(trackMsg, "err", "Gagal memeriksa status: " + escapeHtml(err.message));
+      } finally {
+        trackBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
+```[cite: 1]
+
+### Verifikasi Alur Login ke `admin.html`
+1. Buka `index.html` lewat server lokal atau URL publik, lalu klik tombol **Login Admin** di navigasi atas.
+   * *Verifikasi:* Modal **Login Admin** terbuka dan mengarahkan fokus ke kolom kunci admin.
+2. Masukkan kunci admin yang sesuai dengan `Code.gs`, lalu klik **Masuk Admin**.
+   * *Verifikasi:* Jika kunci valid, kunci disimpan ke `sessionStorage` dengan nama `sigap_klhp_admin_key` dan browser langsung beralih ke `admin.html` (yang otomatis memuat daftar laporan); jika salah, muncul pesan error di dalam modal tanpa berpindah halaman.
+
+<ElicitationsGroup message="Langkah lanjutan jika Anda ingin menyesuaikan alur ini:">
+  <Elicitation label="Pindah ke footer" query="Tolong pindahkan tombol Login Admin dari header ke bagian footer index.html agar lebih tersembunyi."/>
+  <Elicitation label="Auto-login jika sudah masuk" query="Bagaimana supaya saat klik Login Admin ketika sesi admin masih aktif langsung masuk ke admin.html?"/>
+  <Elicitation label="Cek kunci di Code.gs" query="Di mana letak pengaturan kunci admin di file Code.gs Google Apps Script?"/>
+</ElicitationsGroup>
