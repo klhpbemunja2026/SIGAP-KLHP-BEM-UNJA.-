@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>panel Admin • SIGAP KLHP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8f6;
+      --surface: #ffffff;
+      --surface-2: #f0f5f1;
+      --ink: #0f2017;
+      --muted: #52675b;
+      --line: #dfe8e2;
+      --line-strong: #c8d7cd;
+      --forest: #0f3d26;
+      --forest-mid: #165b38;
+      --emerald: #1f7a4c;
+      --accent: #d99b26;
+      --accent-soft: #fdf6e7;
+      --info: #075985;
+      --info-soft: #e0f2fe;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --shadow-sm: 0 2px 10px rgba(15, 32, 23, 0.04);
+      --shadow-md: 0 12px 32px rgba(15, 32, 23, 0.07);
+      --shadow-lg: 0 24px 60px rgba(15, 32, 23, 0.14);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(31, 122, 76, 0.07), transparent 45%),
+        radial-gradient(circle at 10% 35%, rgba(217, 155, 38, 0.06), transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--emerald);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(15, 61, 38, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 70px;
+      padding: 8px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 3px;
+      display: block;
+    }
+
+    .brand-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+      background: linear-gradient(145deg, #28965d, #144d30);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-logo-wrap.is-fallback img {
+      display: none;
+    }
+
+    .brand-logo-wrap.is-fallback .brand-fallback {
+      display: grid;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.76);
+      line-height: 1.25;
+    }
+
+    .header-actions {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    button {
+      font: inherit;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.16s ease, box-shadow 0.16s ease, opacity 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--forest-mid), var(--emerald));
+      color: #fff;
+      border: 0;
+      padding: 11px 18px;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 16px rgba(22, 91, 56, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(22, 91, 56, 0.26);
+    }
+
+    .btn-soft {
+      background: var(--surface-2);
+      color: var(--forest);
+      border: 1px solid var(--line-strong);
+      padding: 8px 13px;
+      font-size: 0.82rem;
+    }
+
+    .btn-soft:hover {
+      background: #e1eee5;
+      border-color: var(--emerald);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 8px 14px;
+      font-size: 0.82rem;
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Login Card */
+    .login-wrap {
+      padding: 48px 0 72px;
+    }
+
+    .login-card {
+      max-width: 440px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .login-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--forest);
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .login-card h2 {
+      margin: 0 0 6px;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 2rem;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .login-card p {
+      margin: 0 0 22px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Dashboard */
+    .dash-wrap {
+      padding: 28px 0 64px;
+    }
+
+    .dash-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .dash-head h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .dash-head p {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--emerald);
+      opacity: 0.35;
+    }
+
+    .stat-card.warn::before {
+      background: var(--accent);
+      opacity: 0.85;
+    }
+
+    .stat-card.info::before {
+      background: var(--info);
+      opacity: 0.75;
+    }
+
+    .stat-card.ok::before {
+      background: var(--emerald);
+      opacity: 0.9;
+    }
+
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      margin-top: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 600px) {
+      .panel {
+        padding: 16px;
+        border-radius: var(--radius-lg);
+      }
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 220px auto;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    input[type="password"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    input[type="password"]:focus,
+    input[type="search"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(31, 122, 76, 0.13);
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 86px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: #fafdfb;
+    }
+
+    th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      background: var(--surface-2);
+      white-space: nowrap;
+    }
+
+    .report-id {
+      font-weight: 800;
+      color: var(--forest);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .report-title {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .report-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .report-desc {
+      font-size: 0.85rem;
+      color: var(--ink);
+      margin-top: 6px;
+      max-width: 42ch;
+    }
+
+    .report-note {
+      margin-top: 7px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border-left: 3px solid var(--emerald);
+      font-size: 0.8rem;
+      color: var(--forest);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .st-0 {
+      background: var(--accent-soft);
+      color: #8f5e08;
+      border: 1px solid #f3dcab;
+    }
+
+    .st-1,
+    .st-2 {
+      background: var(--info-soft);
+      color: var(--info);
+      border: 1px solid #bae6fd;
+    }
+
+    .st-3 {
+      background: var(--surface-2);
+      color: var(--forest);
+      border: 1px solid #b8d8c4;
+    }
+
+    .urg-high {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .photo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--emerald);
+      text-decoration: none;
+    }
+
+    .photo-link:hover {
+      text-decoration: underline;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .msg.err {
+      color: var(--danger);
+    }
+
+    .msg.ok {
+      color: var(--emerald);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 32, 23, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      max-width: 500px;
+      width: 100%;
+      padding: 24px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .modal p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo-wrap">
+          <img src="prd.jpeg" alt="Logo SIGAP KLHP" onerror="this.parentElement.classList.add('is-fallback')" />
+          <span class="brand-fallback">SG</span>
+        </div>
+        <div>
+          <h1>SIGAP KLHP • Panel Admin</h1>
+          <p>Manajemen laporan fasilitas &amp; lingkungan kampus</p>
+        </div>
+      </div>
+      <div class="header-actions" id="headerActions">
+        <button type="button" class="btn-ghost-light" id="refreshBtn">Muat Ulang</button>
+        <button type="button" class="btn-ghost-light" id="logoutBtn">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="login-wrap" id="loginSection">
+      <div class="login-card">
+        <div class="login-eyebrow">Akses Pengurus KLHP</div>
+        <h2>Masuk ke Panel Admin</h2>
+        <p>Masukkan kunci akses admin untuk memuat daftar laporan dan memperbarui status tindak lanjut.</p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="adminKeyInput">Kunci Admin</label>
+            <input type="password" id="adminKeyInput" placeholder="Masukkan kunci admin" required />
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;">Masuk Dashboard</button>
+          <div class="msg err" id="loginMsg"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="dash-wrap" id="dashboardSection" style="display:none;">
+      <div class="dash-head">
+        <div>
+          <h2>Rekap &amp; Pengelolaan Laporan</h2>
+          <p>Pantau laporan masuk, perbarui tahapan progres, dan catat tindak lanjut untuk pelapor.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-label">Total Laporan</div>
+        </div>
+        <div class="stat-card warn">
+          <div class="stat-num" id="statBaru">0</div>
+          <div class="stat-label">Menunggu / Baru</div>
+        </div>
+        <div class="stat-card info">
+          <div class="stat-num" id="statProses">0</div>
+          <div class="stat-label">Sedang Diproses</div>
+        </div>
+        <div class="stat-card ok">
+          <div class="stat-num" id="statSelesai">0</div>
+          <div class="stat-label">Tuntas</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <input type="search" id="searchInput" placeholder="Cari nomor laporan, lokasi, kategori, atau pelapor..." />
+          <select id="statusFilter">
+            <option value="all">Semua Status</option>
+            <option value="0">0 - Diterima / Menunggu</option>
+            <option value="1">1 - Diverifikasi</option>
+            <option value="2">2 - Sedang Ditindaklanjuti</option>
+            <option value="3">3 - Selesai / Tuntas</option>
+          </select>
+          <div class="msg" id="listMsg" style="margin:0;"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No. Laporan</th>
+                <th>Waktu</th>
+                <th>Kategori, Lokasi &amp; Detail</th>
+                <th>Urgensi</th>
+                <th>Pelapor</th>
+                <th>Bukti</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTbody">
+              <tr><td colspan="8">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="editModal" aria-hidden="true">
+    <div class="modal">
+      <h2 id="modalTitle">Perbarui Status Laporan</h2>
+      <p id="modalSubtitle"></p>
+
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+        <div class="field">
+          <label for="editStatus">Status Laporan</label>
+          <select id="editStatus">
+            <option value="0">0 - Diterima / Menunggu</option>
+            <option value="1">1 - Diverifikasi</option>
+            <option value="2">2 - Sedang Ditindaklanjuti</option>
+            <option value="3">3 - Selesai / Tuntas</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="editCatatan">Catatan Tindak Lanjut (tampil ke pelapor)</label>
+          <textarea id="editCatatan" rows="3" placeholder="Contoh: Sudah dikoordinasikan dengan bagian umum kampus."></textarea>
+        </div>
+        <div class="msg" id="editMsg"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-soft" id="closeModalBtn">Batal</button>
+          <button type="submit" class="btn-primary" id="saveEditBtn">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbzQ2lQGO4NubTLvaUFlArw46SLZ6JfnxgyAVfDSlb2sFVDYgxBlB8XYogMU3CeXS4w/exec";
+    const STORAGE_KEY = "sigap_klhp_admin_key";
+
+    const STATUS_LABEL = {
+      0: "Menunggu",
+      1: "Diverifikasi",
+      2: "Diproses",
+      3: "Tuntas"
+    };
+
+    let allReports = [];
+
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const headerActions = document.getElementById("headerActions");
+    const loginForm = document.getElementById("loginForm");
+    const adminKeyInput = document.getElementById("adminKeyInput");
+    const loginMsg = document.getElementById("loginMsg");
+    const reportsTbody = document.getElementById("reportsTbody");
+    const listMsg = document.getElementById("listMsg");
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+
+    const editModal = document.getElementById("editModal");
+    const editForm = document.getElementById("editForm");
+    const editId = document.getElementById("editId");
+    const editStatus = document.getElementById("editStatus");
+    const editCatatan = document.getElementById("editCatatan");
+    const editMsg = document.getElementById("editMsg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+
+    function getAdminKey() {
+      return sessionStorage.getItem(STORAGE_KEY) || "";
+    }
+
+    function setAdminKey(val) {
+      if (val) sessionStorage.setItem(STORAGE_KEY, val);
+      else sessionStorage.removeItem(STORAGE_KEY);
+    }
+
+    function showDashboard() {
+      loginSection.style.display = "none";
+      dashboardSection.style.display = "block";
+      headerActions.style.display = "flex";
+    }
+
+    function showLogin(errText = "") {
+      setAdminKey("");
+      dashboardSection.style.display = "none";
+      headerActions.style.display = "none";
+      loginSection.style.display = "block";
+      loginMsg.textContent = errText;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatDate(val) {
+      if (!val) return "-";
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return String(val);
+      return d.toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function updateStats(rows) {
+      document.getElementById("statTotal").textContent = rows.length;
+      document.getElementById("statBaru").textContent = rows.filter(r => r.status === 0).length;
+      document.getElementById("statProses").textContent = rows.filter(r => r.status === 1 || r.status === 2).length;
+      document.getElementById("statSelesai").textContent = rows.filter(r => r.status === 3).length;
+    }
+
+    function renderTable() {
+      const q = searchInput.value.trim().toLowerCase();
+      const st = statusFilter.value;
+
+      const filtered = allReports.filter(r => {
+        const matchStatus = (st === "all") || (String(r.status) === st);
+        const hay = [r.id, r.kategori, r.lokasi, r.deskripsi, r.nama, r.jenis].join(" ").toLowerCase();
+        const matchQuery = !q || hay.includes(q);
+        return matchStatus && matchQuery;
+      });
+
+      if (!filtered.length) {
+        reportsTbody.innerHTML = '<tr><td colspan="8">Tidak ada laporan yang cocok.</td></tr>';
+        return;
+      }
+
+      reportsTbody.innerHTML = filtered.map(r => {
+        const stCode = Number(r.status) || 0;
+        const badgeClass = `st-${stCode}`;
+        const label = STATUS_LABEL[stCode] || "Menunggu";
+        const isHighUrgency = String(r.urgensi || "").toLowerCase() === "tinggi";
+        const fotoLink = r.foto
+          ? `<a class="photo-link" href="${escapeHtml(r.foto)}" target="_blank" rel="noopener">Lihat Foto</a>`
+          : `<span class="report-meta">-</span>`;
+
+        return `
+          <tr>
+            <td><span class="report-id">${escapeHtml(r.id)}</span></td>
+            <td><span class="report-meta" style="margin:0;">${escapeHtml(formatDate(r.tanggal))}</span></td>
+            <td>
+              <div class="report-title">${escapeHtml(r.kategori)} <span class="report-meta" style="display:inline; font-weight:500;">• ${escapeHtml(r.jenis)}</span></div>
+              <div class="report-meta">${escapeHtml(r.lokasi)}</div>
+              <div class="report-desc">${escapeHtml(r.deskripsi)}</div>
+              ${r.catatan ? `<div class="report-note">Catatan: ${escapeHtml(r.catatan)}</div>` : ""}
+            </td>
+            <td>
+              <div>${escapeHtml(r.urgensi || "-")}</div>
+              ${isHighUrgency ? `<span class="urg-high">Prioritas</span>` : ""}
+            </td>
+            <td>
+              <div style="font-weight:600;">${escapeHtml(r.nama || "Anonim")}</div>
+              <div class="report-meta">${escapeHtml(r.kontak || "")}</div>
+            </td>
+            <td>${fotoLink}</td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(label)}</span></td>
+            <td>
+              <button type="button" class="btn-soft" onclick="openEditModal('${escapeHtml(r.id)}')">
+                Kelola
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function loadReports(isInitialLogin = false) {
+      const key = getAdminKey();
+      if (!key) {
+        showLogin();
+        return;
+      }
+
+      listMsg.className = "msg";
+      listMsg.textContent = "Memuat laporan...";
+
+      try {
+        const url = `${ENDPOINT}?action=list&key=${encodeURIComponent(key)}`;
+        const res = await fetch(url);
+        const json = await res.json();
+
+        if (!json.ok) {
+          if (isInitialLogin) {
+            showLogin(json.message || "Gagal masuk.");
+          } else {
+            listMsg.className = "msg err";
+            listMsg.textContent = json.message || "Gagal memuat data.";
+          }
+          return;
+        }
+
+        allReports = Array.isArray(json.data) ? json.data : [];
+        showDashboard();
+        updateStats(allReports);
+        renderTable();
+        listMsg.className = "msg ok";
+        listMsg.textContent = `Terakhir diperbarui: ${new Date().toLocaleTimeString("id-ID")}`;
+      } catch (err) {
+        if (isInitialLogin) {
+          showLogin("Gagal menghubungi server: " + err.message);
+        } else {
+          listMsg.className = "msg err";
+          listMsg.textContent = "Gagal memuat: " + err.message;
+        }
+      }
+    }
+
+    window.openEditModal = function(id) {
+      const item = allReports.find(r => String(r.id) === String(id));
+      if (!item) return;
+
+      editId.value = item.id;
+      editStatus.value = String(Number(item.status) || 0);
+      editCatatan.value = item.catatan || "";
+      editMsg.textContent = "";
+      modalTitle.textContent = `Perbarui Laporan • ${item.id}`;
+      modalSubtitle.textContent = `${item.kategori} — ${item.lokasi}`;
+      editModal.classList.add("open");
+      editModal.setAttribute("aria-hidden", "false");
+    };
+
+    function closeEditModal() {
+      editModal.classList.remove("open");
+      editModal.setAttribute("aria-hidden", "true");
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginMsg.textContent = "";
+      const key = adminKeyInput.value.trim();
+      if (!key) return;
+      setAdminKey(key);
+      await loadReports(true);
+    });
+
+    editForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      editMsg.className = "msg";
+      editMsg.textContent = "Menyimpan...";
+      const saveBtn = document.getElementById("saveEditBtn");
+      saveBtn.disabled = true;
+
+      try {
+        const payload = {
+          action: "update",
+          key: getAdminKey(),
+          id: editId.value,
+          status: Number(editStatus.value),
+          catatan: editCatatan.value.trim()
+        };
+
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const json = await res.json();
+        if (!json.ok) {
+          editMsg.className = "msg err";
+          editMsg.textContent = json.message || "Gagal memperbarui.";
+          saveBtn.disabled = false;
+          return;
+        }
+
+        allReports = allReports.map(r => {
+          if (String(r.id) === String(payload.id)) {
+            return { ...r, status: payload.status, catatan: payload.catatan };
+          }
+          return r;
+        });
+
+        updateStats(allReports);
+        renderTable();
+        editMsg.className = "msg ok";
+        editMsg.textContent = "Tersimpan ke Google Sheets.";
+        setTimeout(() => {
+          closeEditModal();
+          saveBtn.disabled = false;
+        }, 400);
+      } catch (err) {
+        editMsg.className = "msg err";
+        editMsg.textContent = "Error: " + err.message;
+        saveBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeEditModal);
+    document.getElementById("refreshBtn").addEventListener("click", () => loadReports(false));
+    document.getElementById("logoutBtn").addEventListener("click", () => showLogin());
+    searchInput.addEventListener("input", renderTable);
+    statusFilter.addEventListener("change", renderTable);
+
+    if (getAdminKey()) {
+      loadReports(true);
+    }
+  </script>
+</body>
+</html>
